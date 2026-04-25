@@ -4,9 +4,11 @@ const volumeSlider = document.getElementById('volumeSlider');
 
 // Create audio element
 const audio = new Audio();
-audio.src = 'https://upload.wikimedia.org/wikipedia/commons/f/f9/Fur_Elise_by_Beethoven.ogg';
+// Using a more reliable MP3 source
+audio.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
 audio.loop = true;
 audio.volume = 0.3;
+audio.crossOrigin = 'anonymous';
 
 let isPlaying = false;
 
@@ -14,11 +16,13 @@ let isPlaying = false;
 playBtn.addEventListener('click', () => {
     if (isPlaying) {
         audio.pause();
-        playBtn.innerHTML = '<span class="play-icon">▶</span>';
+        playBtn.innerHTML = '<span class=\"play-icon\">▶</span>';
         isPlaying = false;
     } else {
-        audio.play();
-        playBtn.innerHTML = '<span class="play-icon">⏸</span>';
+        audio.play().catch(err => {
+            console.log('Audio play error:', err);
+            alert('Please allow audio to play. Click OK and try again.');\n        });
+        playBtn.innerHTML = '<span class=\"play-icon\">⏸</span>';
         isPlaying = true;
     }
 });
